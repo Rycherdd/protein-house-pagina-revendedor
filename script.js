@@ -14,30 +14,30 @@ var CONFIG = {
   mensagemPadrao: "Oi! Vi a página de revenda do Reset 5 Dias e quero saber mais.",
 
   // Primeira linha da mensagem montada pelo formulário.
-  mensagemFormulario: "Oi! Quero revender o Reset 5 Dias.",
+  mensagemFormulario: "Oi! Quero ser revendedora do Reset 5 Dias.",
+
+  // Faixa de renda extra potencial divulgada na página.
+  faixaRenda: "R$ 500 a R$ 2.500",
 
   // Valores usados nos textos e na conta de exemplo.
   precoVenda: 50,        // preço do kit para a cliente final
-  custoReposicao: 25,    // quanto a revendedora paga por kit na reposição
+  custoPorKit: 25,       // quanto a revendedora paga por kit, usado na conta de exemplo
 
   // Conta de exemplo: kits vendidos por dia, de segunda a sexta.
-  cenariosPorDia: [1, 5, 10],
+  cenariosPorDia: [1, 3, 5],
   diasPorSemana: 5,
   semanasPorMes: 4,
 
   // Pacotes de entrada. Com "pendente: true" o cartão vira um aviso "A DEFINIR".
   pacotes: [
     { rotulo: "Investimento 1", nome: "Kit Inicial", kits: 20,  preco: 379,  parcelas: "ou 3x de R$ 127" },
-    { rotulo: "Investimento 2", nome: "Kit 2",       kits: 265, preco: 2999, parcelas: "ou 3x de R$ 999,90" },
-    { rotulo: "Investimento 3", pendente: true, aviso: "terceira forma de investimento (nome, quantidade de kits e valor)." }
+    { rotulo: "Investimento 2", nome: "Kit 2",       kits: 265, preco: 2999, parcelas: "ou 3x de R$ 999,90" }
   ],
 
   // Textos ainda não definidos. Enquanto estiverem vazios (""), a página
   // mostra o aviso "A DEFINIR". Preencha e o aviso some sozinho.
-  regiao: "",       // ex.: "Hoje a gente atende Porto Alegre e região metropolitana."
-  requisitos: "",   // ex.: "Não precisa de CNPJ nem de ponto físico para começar."
-  entrega: "",      // ex.: "Você retira na Protein House ou recebe por motoboy em Porto Alegre."
-  reposicao: ""     // ex.: "A reposição é a partir de 10 kits, com pagamento no Pix."
+  regiao: "Você pode ser revendedora morando em qualquer bairro, cidade, estado ou país.",
+  entrega: ""       // ex.: "Você retira na Protein House ou recebe em casa pelos Correios."
 };
 
 /* ==========================================================================
@@ -100,7 +100,8 @@ var CONFIG = {
   /* ---------- Textos que vêm do CONFIG ---------- */
 
   $$("[data-preco]").forEach(function (el) { el.textContent = reais(CONFIG.precoVenda); });
-  $$("[data-custo]").forEach(function (el) { el.textContent = reais(CONFIG.custoReposicao); });
+  $$("[data-renda]").forEach(function (el) { el.textContent = CONFIG.faixaRenda; });
+  $$("[data-custo]").forEach(function (el) { el.textContent = reais(CONFIG.custoPorKit); });
   $$("[data-fone]").forEach(function (el) { el.textContent = "WhatsApp " + foneBonito(CONFIG.whatsapp); });
 
   $$("[data-cfg]").forEach(function (el) {
@@ -173,7 +174,7 @@ var CONFIG = {
       var semana = porDia * CONFIG.diasPorSemana;
       var mes = semana * CONFIG.semanasPorMes;
       var vendas = mes * CONFIG.precoVenda;
-      var custo = mes * CONFIG.custoReposicao;
+      var custo = mes * CONFIG.custoPorKit;
 
       var c = criar("div", "cenario");
       c.appendChild(criar("h4", "", porDia + (porDia === 1 ? " kit por dia" : " kits por dia")));
