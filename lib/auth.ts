@@ -76,3 +76,36 @@ export function escopoUnidade(u: Usuario): number | null {
   if (u.papel === "admin") return null;
   return u.unidade_id ?? -1;
 }
+
+/* ---------- Unidade escolhida no menu ---------- */
+
+export const COOKIE_UNIDADE = "ph_unidade";
+
+export type Selecao = {
+  id: number | null; // null = todas (ou página geral, se geral = true)
+  geral: boolean; // só a página geral (sem unidade)
+  valor: string; // "" | "geral" | id, para formulários e filtros
+  rotulo: string;
+  slug: string | null;
+};
+
+/** Gerente: sempre a própria unidade. Admin: a que escolheu no menu (cookie). */
+export async function selecaoUnidade(u: Usuario): Promise<Selecao> {
+  if (u.papel !== "admin") {
+    return {
+      id: u.unidade_id ?? -1,
+      geral: false,
+      valor: u.unidade_id ? String(u.unidade_id) : "",
+      rotulo: u.unidade_nome ?? "Sem unidade",
+      slug: u.unidade_slug,
+    };
+  }
+  const v = (await cookies()).get(COOKIE_UNIDADE)?.value ?? "";
+  if (v === "geral") return { id: null, geral: true, valor: "geral", rotulo: "Página geral", slug: null };
+  const id = Number(v);
+  if (id) {
+    const [un] = await sql<{ nome: string; slug: string }[]>`select nome, slug from unidades where id = ${id}`;
+    if (un) return { id, geral: false, valor: String(id), rotulo: un.nome, slug: un.slug };
+  }
+  return { id: null, geral: false, valor: "", rotulo: "Todas as unidades", slug: null };
+}

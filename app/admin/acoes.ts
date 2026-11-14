@@ -3,7 +3,8 @@
 import bcrypt from "bcryptjs";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { criarSessao, encerrarSessao, escopoUnidade, exigirAdmin, exigirLogin } from "@/lib/auth";
+import { cookies } from "next/headers";
+import { COOKIE_UNIDADE, criarSessao, encerrarSessao, escopoUnidade, exigirAdmin, exigirLogin } from "@/lib/auth";
 import { sql, STATUS, type Status } from "@/lib/db";
 
 const t = (f: FormData, k: string, max = 200) => String(f.get(k) ?? "").trim().slice(0, max);
@@ -33,21 +34,115 @@ export async function sair() {
   redirect("/admin/login");
 }
 
-/* ---------- Leads ---------- */
+/* ---------- Unidade escolhida no menu (admin) ---------- */
 
-export async function atualizarLead(f: FormData) {
+export async function trocarUnidade(f: FormData) {
   const u = await exigirLogin();
-  const id = Number(f.get("id"));
-  const status = t(f, "status") as Status;
-  const observacao = t(f, "observacao", 2000);
-  const voltar = t(f, "voltar", 500) || "/admin/leads";
-  if (!id || !(status in STATUS)) irCom(voltar, "erro", "Dados inválidos.");
+  const v = t(f, "unidade", 20);
+  const voltar = t(f, "voltar", 300);
+  if (u.papel === "admin") {
+    const valor = v === "geral" || /^\d+$/.test(v) ? v : "";
+    (await cookies()).set(COOKIE_UNIDADE, valor, { httpOnly: true, sameSite: "lax", path: "/admin", maxAge: 60 * 60 * 24 * 180 });
+  }
+  revalidatePath("/admin", "layout");
+  redirect(voltar.startsWith("/admin") ? voltar : "/admin");
+}
+
+/* ---------- Interessados (CRM) ---------- */
+
+async function leadPermitido(id: number) {
+  const u = await exigirLogin();
   const escopo = escopoUnidade(u);
+  const [l] = await sql<{ id: number; status: Status; unidade_id: number | null; responsavel_id: number | null; proximo_contato: string | null }[]>`
+    select id, status, unidade_id, responsavel_id, to_char(proximo_contato, 'YYYY-MM-DD') as proximo_contato
+    from leads where id = ${id} and (${escopo}::int is null or unidade_id = ${escopo})`;
+  return { u, l: l ?? null };
+}
+
+async function registrar(leadId: number, usuarioId: number, tipo: string, texto: string) {
+  await sql`insert into lead_atividades (lead_id, usuario_id, tipo, texto) values (${leadId}, ${usuarioId}, ${tipo}, ${texto})`;
+}
+
+function dataBRCurta(iso: string) {
+  const [a, m, d] = iso.split("-");
+  return `${d}/${m}/${a}`;
+}
+
+/** Arrastar no quadro. */
+export async function moverLead(id: number, status: string) {
+  if (!(status in STATUS)) return;
+  const { u, l } = await leadPermitido(Number(id));
+  if (!l || l.status === status) return;
+  await sql`update leads set status = ${status}, atualizado_em = now() where id = ${l.id}`;
+  await registrar(l.id, u.id, "status", `${STATUS[l.status]} → ${STATUS[status as Status]}`);
+  revalidatePath("/admin", "layout");
+}
+
+/** Formulário da ficha: etapa, responsável e próximo contato. */
+export async function salvarFicha(f: FormData) {
+  const id = Number(f.get("id"));
+  const { u, l } = await leadPermitido(id);
+  const voltar = `/admin/leads/${id}`;
+  if (!l) irCom("/admin/leads", "erro", "Interessado não encontrado.");
+
+  const status = t(f, "status") as Status;
+  const respId = Number(f.get("responsavel_id")) || null;
+  const data = t(f, "proximo_contato", 10);
+  const proximo = /^\d{4}-\d{2}-\d{2}$/.test(data) ? data : null;
+  if (!(status in STATUS)) irCom(voltar, "erro", "Etapa inválida.");
+
+  let respNome: string | null = null;
+  if (respId) {
+    const [r] = await sql<{ nome: string }[]>`
+      select nome from usuarios where id = ${respId} and ativo and (papel = 'admin' or unidade_id = ${l.unidade_id})`;
+    if (!r) irCom(voltar, "erro", "Essa pessoa não pode ser responsável por este interessado.");
+    respNome = r.nome;
+  }
+
   await sql`
-    update leads set status = ${status}, observacao = ${observacao}
-    where id = ${id} and (${escopo}::int is null or unidade_id = ${escopo})`;
-  revalidatePath("/admin");
-  redirect(voltar);
+    update leads set status = ${status}, responsavel_id = ${respId}, proximo_contato = ${proximo}::date, atualizado_em = now()
+    where id = ${l.id}`;
+  if (status !== l.status) await registrar(l.id, u.id, "status", `${STATUS[l.status]} → ${STATUS[status]}`);
+  if (respId !== l.responsavel_id) await registrar(l.id, u.id, "responsavel", respNome ? `Responsável: ${respNome}` : "Sem responsável");
+  if (proximo !== l.proximo_contato) {
+    await registrar(l.id, u.id, "retorno", proximo ? `Próximo contato: ${dataBRCurta(proximo)}` : "Próximo contato removido");
+  }
+  revalidatePath("/admin", "layout");
+  irCom(voltar, "ok", "Salvo.");
+}
+
+export async function adicionarNota(f: FormData) {
+  const id = Number(f.get("id"));
+  const texto = t(f, "texto", 4000);
+  const { u, l } = await leadPermitido(id);
+  if (!l) irCom("/admin/leads", "erro", "Interessado não encontrado.");
+  if (!texto) irCom(`/admin/leads/${id}`, "erro", "Escreva a anotação antes de salvar.");
+  await registrar(l.id, u.id, "nota", texto);
+  await sql`update leads set atualizado_em = now() where id = ${l.id}`;
+  revalidatePath(`/admin/leads/${id}`);
+  redirect(`/admin/leads/${id}`);
+}
+
+/** Botão "Avançar para …" da ficha. */
+export async function avancarEtapa(f: FormData) {
+  const id = Number(f.get("id"));
+  const para = t(f, "para");
+  const { u, l } = await leadPermitido(id);
+  if (!l) irCom("/admin/leads", "erro", "Interessado não encontrado.");
+  if (!(para in STATUS) || para === l.status) redirect(`/admin/leads/${id}`);
+  await sql`update leads set status = ${para}, atualizado_em = now() where id = ${l.id}`;
+  await registrar(l.id, u.id, "status", `${STATUS[l.status]} → ${STATUS[para as Status]}`);
+  revalidatePath("/admin", "layout");
+  redirect(`/admin/leads/${id}`);
+}
+
+/** Chamado quando alguém da equipe abre a conversa no WhatsApp pela ficha. */
+export async function registrarWhatsapp(id: number) {
+  const { u, l } = await leadPermitido(Number(id));
+  if (!l) return;
+  await registrar(l.id, u.id, "whatsapp", "Abriu conversa no WhatsApp");
+  await sql`update leads set atualizado_em = now() where id = ${l.id}`;
+  revalidatePath(`/admin/leads/${l.id}`);
 }
 
 /* ---------- Unidades (só admin) ---------- */

@@ -56,3 +56,23 @@ create table if not exists cliques (
   criado_em     timestamptz not null default now()
 );
 create index if not exists cliques_unidade_data on cliques (unidade_id, criado_em desc);
+
+-- ---------- CRM (v2) ----------
+alter table leads add column if not exists proximo_contato date;
+alter table leads add column if not exists responsavel_id integer references usuarios(id) on delete set null;
+alter table leads add column if not exists atualizado_em timestamptz not null default now();
+
+alter table leads drop constraint if exists leads_status_check;
+alter table leads add constraint leads_status_check
+  check (status in ('novo', 'em_conversa', 'negociando', 'virou_revendedora', 'nao_seguiu'));
+
+create table if not exists lead_atividades (
+  id          serial primary key,
+  lead_id     integer not null references leads(id) on delete cascade,
+  usuario_id  integer references usuarios(id) on delete set null,
+  tipo        text not null check (tipo in ('nota', 'status', 'responsavel', 'retorno', 'whatsapp')),
+  texto       text not null default '',
+  criado_em   timestamptz not null default now()
+);
+create index if not exists lead_atividades_lead on lead_atividades (lead_id, criado_em desc);
+create index if not exists leads_proximo_contato on leads (proximo_contato) where proximo_contato is not null;

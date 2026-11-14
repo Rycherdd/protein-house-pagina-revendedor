@@ -30,9 +30,11 @@ export type Unidade = {
   ativo: boolean;
 };
 
+// Etapas do funil, na ordem do quadro.
 export const STATUS = {
   novo: "Novo",
   em_conversa: "Em conversa",
+  negociando: "Negociando",
   virou_revendedora: "Virou revendedora",
   nao_seguiu: "Não seguiu",
 } as const;

@@ -1,32 +1,48 @@
 import "../admin.css";
-import Link from "next/link";
-import { exigirLogin } from "@/lib/auth";
-import { sair } from "../acoes";
+import { Suspense } from "react";
+import { exigirLogin, selecaoUnidade } from "@/lib/auth";
+import { linkUnidade, siteUrl, sql } from "@/lib/db";
+import { iniciaisDe } from "@/lib/leads";
+import Menu from "./Menu";
 
 export const dynamic = "force-dynamic";
 
 export default async function Painel({ children }: { children: React.ReactNode }) {
   const u = await exigirLogin();
   const admin = u.papel === "admin";
+  const sel = await selecaoUnidade(u);
+
+  const [contas, unidades] = await Promise.all([
+    sql<{ novos: number; retornos: number }[]>`
+      select count(*) filter (where status = 'novo')::int as novos,
+             count(*) filter (where proximo_contato <= (now() at time zone 'America/Sao_Paulo')::date
+                              and status not in ('virou_revendedora', 'nao_seguiu'))::int as retornos
+      from leads
+      where (${sel.id}::int is null or unidade_id = ${sel.id}) and (not ${sel.geral}::boolean or unidade_id is null)`,
+    admin ? sql<{ id: number; nome: string }[]>`select id, nome from unidades order by nome` : Promise.resolve([]),
+  ]);
+
+  const linkDivulgacao = sel.slug ? linkUnidade(sel.slug) : siteUrl() + "/";
+  const rotuloLink = sel.slug ? `Link de divulgação de ${sel.rotulo}` : "Link de divulgação da página geral";
+  const papel = admin ? "Admin · vê todas as unidades" : `Gerente · ${u.unidade_nome ?? "sem unidade"}`;
+
   return (
-    <div className="adm">
-      <nav className="adm__menu" aria-label="Menu do painel">
-        <div className="adm__marca">
-          Protein House
-          <small>{admin ? "Painel de revenda" : `Unidade ${u.unidade_nome ?? "sem unidade"}`}</small>
-        </div>
-        <Link href="/admin">Resumo</Link>
-        <Link href="/admin/leads">Interessados</Link>
-        <Link href="/admin/unidades">{admin ? "Unidades e links" : "Meu link"}</Link>
-        {admin && <Link href="/admin/usuarios">Acessos</Link>}
-        <div className="adm__usuario">
-          {u.nome} · {u.email}
-          <form action={sair}>
-            <button className="btn btn--p btn--claro" type="submit" style={{ marginTop: 8 }}>Sair</button>
-          </form>
-        </div>
-      </nav>
-      <main className="adm__conteudo">{children}</main>
+    <div className="app">
+      <Suspense>
+        <Menu
+          admin={admin}
+          nome={u.nome}
+          iniciais={iniciaisDe(u.nome) || "?"}
+          papel={papel}
+          unidade={{ valor: sel.valor, rotulo: sel.rotulo }}
+          unidades={unidades}
+          linkDivulgacao={linkDivulgacao}
+          rotuloLink={rotuloLink}
+          novos={contas[0].novos}
+          retornos={contas[0].retornos}
+        />
+      </Suspense>
+      <main className="conteudo">{children}</main>
     </div>
   );
 }
