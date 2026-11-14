@@ -35,7 +35,8 @@ export default async function Leads({
   const dias = lerPeriodo(sp.dias, ver === "quadro" ? 90 : 30);
   const busca = um(sp.busca).trim().slice(0, 80);
 
-  const leads = await buscarLeads(
+  const [leads, retornosHoje] = await Promise.all([
+    buscarLeads(
     {
       escopo,
       unidade: escopo === null ? sel.valor : "",
@@ -45,9 +46,10 @@ export default async function Leads({
       responsavel: resp === "eu" ? String(u.id) : resp,
       retorno,
     },
-    LIMITE,
-  );
-  const retornosHoje = await contarRetornosHoje(escopo === null ? sel.id : escopo, escopo === null && sel.geral);
+      LIMITE,
+    ),
+    contarRetornosHoje(escopo === null ? sel.id : escopo, escopo === null && sel.geral),
+  ]);
 
   // Monta links que mudam um filtro e mantêm os outros.
   const base: Record<string, string> = { ver, responsavel: resp, retorno, status, dias: String(dias), busca };

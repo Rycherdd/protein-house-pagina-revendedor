@@ -1,4 +1,5 @@
 import { SignJWT, jwtVerify } from "jose";
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { sql } from "./db";
@@ -42,7 +43,8 @@ export type Usuario = {
 };
 
 /** Usuário logado, conferido no banco (se foi desativado, perde o acesso na hora). */
-export async function usuarioAtual(): Promise<Usuario | null> {
+// cache(): o menu e a página pedem o usuário no mesmo clique, mas o banco é consultado uma vez só.
+export const usuarioAtual = cache(async function usuarioAtual(): Promise<Usuario | null> {
   const token = (await cookies()).get(COOKIE)?.value;
   if (!token) return null;
   try {
@@ -57,7 +59,7 @@ export async function usuarioAtual(): Promise<Usuario | null> {
   } catch {
     return null;
   }
-}
+});
 
 export async function exigirLogin() {
   const u = await usuarioAtual();
@@ -90,7 +92,7 @@ export type Selecao = {
 };
 
 /** Gerente: sempre a própria unidade. Admin: a que escolheu no menu (cookie). */
-export async function selecaoUnidade(u: Usuario): Promise<Selecao> {
+export const selecaoUnidade = cache(async function selecaoUnidade(u: Usuario): Promise<Selecao> {
   if (u.papel !== "admin") {
     return {
       id: u.unidade_id ?? -1,
@@ -108,4 +110,4 @@ export async function selecaoUnidade(u: Usuario): Promise<Selecao> {
     if (un) return { id, geral: false, valor: String(id), rotulo: un.nome, slug: un.slug };
   }
   return { id: null, geral: false, valor: "", rotulo: "Todas as unidades", slug: null };
-}
+});

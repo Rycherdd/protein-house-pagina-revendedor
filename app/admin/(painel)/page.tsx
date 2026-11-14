@@ -29,7 +29,7 @@ export default async function Resumo({ searchParams }: { searchParams: Promise<R
     sql`(${sel.id}::int is null or ${sql(col)} = ${sel.id}) and (not ${sel.geral}::boolean or ${sql(col)} is null)`;
   const noPeriodo = sql`(${dias}::int = 0 or criado_em > now() - make_interval(days => ${dias}::int))`;
 
-  const [kpi] = await sql<{ total: number; anterior: number; revend: number; cliques: number; retornos: number; atrasados: number }[]>`
+  const pKpi = sql<{ total: number; anterior: number; revend: number; cliques: number; retornos: number; atrasados: number }[]>`
     select
       (select count(*)::int from leads where ${unidadeOk("unidade_id")} and ${noPeriodo}) as total,
       (select count(*)::int from leads where ${unidadeOk("unidade_id")} and ${dias}::int > 0
@@ -42,12 +42,9 @@ export default async function Resumo({ searchParams }: { searchParams: Promise<R
       (select count(*)::int from leads where ${unidadeOk("unidade_id")} and proximo_contato < (now() at time zone 'America/Sao_Paulo')::date
          and status not in ('virou_revendedora', 'nao_seguiu')) as atrasados`;
 
-  const funilBruto = await sql<{ status: string; n: number }[]>`
+  const pFunil = sql<{ status: string; n: number }[]>`
     select status, count(*)::int as n from leads where ${unidadeOk("unidade_id")} and ${noPeriodo} group by status`;
-  const porEtapa = Object.fromEntries(funilBruto.map((f) => [f.status, f.n]));
-  const maiorEtapa = Math.max(1, ...funilBruto.map((f) => f.n));
-
-  const retornos = await sql<{ id: number; nome: string; whatsapp: string; status: keyof typeof STATUS; unidade: string | null; pacote: string; proximo: string }[]>`
+  const pRetornos = sql<{ id: number; nome: string; whatsapp: string; status: keyof typeof STATUS; unidade: string | null; pacote: string; proximo: string }[]>`
     select l.id, l.nome, l.whatsapp, l.status, un.nome as unidade, l.pacote, to_char(l.proximo_contato, 'YYYY-MM-DD') as proximo
     from leads l left join unidades un on un.id = l.unidade_id
     where ${unidadeOk("l.unidade_id")} and l.proximo_contato <= (now() at time zone 'America/Sao_Paulo')::date
@@ -55,8 +52,8 @@ export default async function Resumo({ searchParams }: { searchParams: Promise<R
     order by l.proximo_contato asc, l.id limit 6`;
 
   const mostrarUnidades = u.papel === "admin" && sel.id === null && !sel.geral;
-  const linhas = mostrarUnidades
-    ? await sql<Linha[]>`
+  const pLinhas = mostrarUnidades
+    ? sql<Linha[]>`
         with l as (
           select unidade_id, count(*)::int as leads, count(*) filter (where status = 'virou_revendedora')::int as revend
           from leads where ${noPeriodo} group by unidade_id
@@ -73,14 +70,19 @@ export default async function Resumo({ searchParams }: { searchParams: Promise<R
                  coalesce((select revend from l where unidade_id is null), 0),
                  coalesce((select cliques from c where unidade_id is null), 0)
         ) t order by leads desc, nome`
-    : [];
+    : Promise.resolve([] as Linha[]);
 
-  const campanhas = await sql<{ origem: string; campanha: string; n: number }[]>`
+  const pCampanhas = sql<{ origem: string; campanha: string; n: number }[]>`
     select coalesce(nullif(utm_source, ''), 'direto') as origem,
            coalesce(nullif(utm_campaign, ''), 'sem campanha') as campanha,
            count(*)::int as n
     from leads where ${unidadeOk("unidade_id")} and ${noPeriodo}
     group by 1, 2 order by n desc limit 6`;
+
+  // Todas as consultas saem juntas: o tempo da página é o da mais lenta, não a soma.
+  const [[kpi], funilBruto, retornos, linhas, campanhas] = await Promise.all([pKpi, pFunil, pRetornos, pLinhas, pCampanhas]);
+  const porEtapa = Object.fromEntries(funilBruto.map((f) => [f.status, f.n]));
+  const maiorEtapa = Math.max(1, ...funilBruto.map((f) => f.n));
   const maiorCampanha = Math.max(1, ...campanhas.map((c) => c.n));
 
   const conversao = kpi.total ? Math.round((kpi.revend / kpi.total) * 100) : 0;
