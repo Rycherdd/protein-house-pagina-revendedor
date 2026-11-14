@@ -76,3 +76,41 @@ create table if not exists lead_atividades (
 );
 create index if not exists lead_atividades_lead on lead_atividades (lead_id, criado_em desc);
 create index if not exists leads_proximo_contato on leads (proximo_contato) where proximo_contato is not null;
+
+-- ---------- Kit Reset (v3): a mesma unidade gera a página do Kit ----------
+-- `ativo` continua valendo para a página de revenda; `kit_ativo` liga a página do Kit.
+alter table unidades add column if not exists kit_ativo boolean not null default false;
+alter table unidades add column if not exists kit_whatsapp text not null default '';      -- vazio = usa o whatsapp da unidade
+alter table unidades add column if not exists kit_mensagem text not null default '';      -- vazio = mensagem padrão
+alter table unidades add column if not exists kit_preco integer not null default 50;       -- em reais
+alter table unidades add column if not exists kit_area_entrega text not null default '';
+alter table unidades add column if not exists kit_retirada text not null default '';
+alter table unidades add column if not exists kit_prazo_entrega text not null default '';
+alter table unidades add column if not exists instagram text not null default '';         -- usuário, sem @
+
+-- Visitas e cliques das duas páginas (kit e revenda), com a origem do anúncio.
+create table if not exists eventos (
+  id            bigserial primary key,
+  unidade_id    integer references unidades(id) on delete set null,
+  pagina        text not null check (pagina in ('kit', 'revenda')),
+  tipo          text not null,                 -- visita, click_whatsapp, click_instagram, open_faq...
+  botao         text not null default '',
+  detalhe       text not null default '',
+  utm_source    text not null default '',
+  utm_medium    text not null default '',
+  utm_campaign  text not null default '',
+  utm_content   text not null default '',
+  visitante_id  text not null default '',      -- aleatório, guardado no navegador; sem dado pessoal
+  sessao_id     text not null default '',
+  dispositivo   text not null default '',      -- celular, tablet, computador
+  legado_clique_id integer unique,             -- cliques antigos copiados da tabela `cliques`
+  criado_em     timestamptz not null default now()
+);
+create index if not exists eventos_unidade_data on eventos (unidade_id, criado_em desc);
+create index if not exists eventos_pagina_tipo_data on eventos (pagina, tipo, criado_em desc);
+
+-- Copia uma vez os cliques que a página de revenda já registrou.
+insert into eventos (unidade_id, pagina, tipo, botao, utm_source, utm_campaign, utm_content, criado_em, legado_clique_id)
+select c.unidade_id, 'revenda', 'click_whatsapp', c.botao, c.utm_source, c.utm_campaign, c.utm_content, c.criado_em, c.id
+from cliques c
+on conflict (legado_clique_id) do nothing;

@@ -99,6 +99,30 @@ if (window.UNIDADE) {
     return dados;
   })();
 
+  // Visitante e sessão: identificadores aleatórios guardados no navegador, sem dado pessoal.
+  function novoId() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "v-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+  }
+  function idGuardado(storage, chave) {
+    try {
+      var id = storage.getItem(chave);
+      if (!id) { id = novoId(); storage.setItem(chave, id); }
+      return id;
+    } catch (e) { return novoId(); }
+  }
+  var visitanteId = idGuardado(window.localStorage, "ph_visitante");
+  var sessaoId = idGuardado(window.sessionStorage, "ph_sessao");
+
+  // Visitas e cliques vão para /api/eventos, junto com a origem do anúncio.
+  function evento(tipo, botao) {
+    registrar("/api/eventos", {
+      pagina: "revenda", tipo: tipo, botao: botao || "", visitanteId: visitanteId, sessaoId: sessaoId,
+      utmSource: paramsAnuncio.utm_source, utmMedium: paramsAnuncio.utm_medium,
+      utmCampaign: paramsAnuncio.utm_campaign, utmContent: paramsAnuncio.utm_content
+    });
+  }
+
   function registrar(caminho, dados) {
     try {
       var corpo = { unidade: (window.UNIDADE && window.UNIDADE.slug) || null, pagina: window.location.href.slice(0, 500), referrer: document.referrer.slice(0, 500) };
@@ -125,6 +149,8 @@ if (window.UNIDADE) {
       if (typeof window.fbq === "function") window.fbq("trackCustom", evento, dados);
     } catch (e) { /* rastreamento nunca pode quebrar a página */ }
   }
+
+  evento("visita");
 
   /* ---------- Textos que vêm do CONFIG ---------- */
 
@@ -233,7 +259,7 @@ if (window.UNIDADE) {
     a.addEventListener("click", function () {
       rastrear("clique_whatsapp", { botao: a.getAttribute("data-wa") });
       if (typeof window.fbq === "function") { try { window.fbq("track", "Contact"); } catch (e) {} }
-      registrar("/api/cliques", { botao: a.getAttribute("data-wa") });
+      evento("click_whatsapp", a.getAttribute("data-wa"));
     });
   });
 

@@ -27,7 +27,15 @@ export type Unidade = {
   cidade: string;
   whatsapp: string;
   meta_pixel_id: string;
-  ativo: boolean;
+  ativo: boolean; // página de revenda no ar
+  kit_ativo: boolean; // página do Kit Reset no ar
+  kit_whatsapp: string;
+  kit_mensagem: string;
+  kit_preco: number;
+  kit_area_entrega: string;
+  kit_retirada: string;
+  kit_prazo_entrega: string;
+  instagram: string;
 };
 
 // Etapas do funil, na ordem do quadro.
@@ -47,3 +55,14 @@ export function siteUrl() {
 export function linkUnidade(slug: string) {
   return siteUrl() + "/revenda/" + slug;
 }
+
+/** Endereço público do site oficial (Kit Reset), sem barra no fim. */
+export function kitUrl() {
+  return (process.env.KIT_URL || siteUrl() + "/kit").replace(/\/+$/, "");
+}
+
+export function linkKit(slug: string) {
+  return kitUrl() + "/" + slug;
+}
+
+export { ehHostDoKit } from "./hosts";

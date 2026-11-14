@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { exigirLogin } from "@/lib/auth";
-import { linkUnidade, siteUrl, sql, type Unidade } from "@/lib/db";
+import { linkKit, linkUnidade, sql, type Unidade } from "@/lib/db";
 import { criarUnidade } from "../../acoes";
 import Copiar from "../../Copiar";
 import Mensagem from "../../Mensagem";
+import CamposUnidade from "./CamposUnidade";
 
 const um = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 
@@ -22,75 +23,48 @@ export default async function Unidades({
     return <p className="aviso">Seu acesso ainda não está ligado a nenhuma unidade.</p>;
   }
 
-  const unidades = await sql<Unidade[]>`select * from unidades order by ativo desc, nome`;
+  const unidades = await sql<Unidade[]>`select * from unidades order by (ativo or kit_ativo) desc, nome`;
 
   return (
     <>
-      <h1>Unidades e links</h1>
-      <p className="sub">
-        Cada unidade ganha o próprio endereço, com o WhatsApp e o Pixel dela. Use esse link nos anúncios da unidade.
-      </p>
+      <header className="cabecalho">
+        <div>
+          <h1>Unidades e links</h1>
+          <p className="sub">Cada unidade gera a página de revenda e a página do Kit Reset, com o WhatsApp e o Pixel dela.</p>
+        </div>
+      </header>
       <Mensagem ok={um(sp.ok)} erro={um(sp.erro)} />
-
-      <section className="cartao">
-        <h2>Nova unidade</h2>
-        <form action={criarUnidade} className="linha">
-          <label className="campo">
-            Nome (aparece na página)
-            <input name="nome" placeholder="Canoas" required />
-          </label>
-          <label className="campo">
-            Endereço
-            <input name="slug" placeholder="canoas" required pattern="[A-Za-z0-9\- ]+" />
-          </label>
-          <label className="campo">
-            Cidade (título da página)
-            <input name="cidade" placeholder="Canoas" />
-          </label>
-          <label className="campo">
-            WhatsApp da unidade
-            <input name="whatsapp" placeholder="51 99999-9999" required inputMode="tel" />
-          </label>
-          <label className="campo">
-            Pixel do Meta (opcional)
-            <input name="meta_pixel_id" placeholder="1234567890" inputMode="numeric" />
-          </label>
-          <button className="btn" type="submit">
-            Criar unidade
-          </button>
-        </form>
-        <p className="miudo">
-          O endereço vira {siteUrl()}/revenda/<b>canoas</b>. Use só letras minúsculas, números e hífen.
-        </p>
-      </section>
 
       <section className="cartao">
         <h2>Unidades</h2>
         {unidades.length === 0 ? (
-          <p className="vazio">Nenhuma unidade ainda. Crie a primeira acima.</p>
+          <p className="vazio">Nenhuma unidade ainda. Crie a primeira abaixo.</p>
         ) : (
           <div className="tabela-rolagem">
             <table>
               <thead>
                 <tr>
                   <th>Unidade</th>
-                  <th>Link da página</th>
-                  <th>WhatsApp</th>
-                  <th>Pixel</th>
-                  <th></th>
+                  <th>Página de revenda</th>
+                  <th>Página do Kit Reset</th>
+                  <th>
+                    <span className="oculto">Ações</span>
+                  </th>
                 </tr>
               </thead>
               <tbody>
                 {unidades.map((x) => (
                   <tr key={x.id}>
                     <td>
-                      <b>{x.nome}</b> {!x.ativo && <span className="selo selo--inativo">inativa</span>}
+                      <b>{x.nome}</b>
+                      <div className="miudo">{x.whatsapp}</div>
                     </td>
-                    <td style={{ minWidth: 280 }}>
-                      <Copiar texto={linkUnidade(x.slug)} />
+                    <td style={{ minWidth: 260 }}>
+                      {x.ativo ? <Copiar texto={linkUnidade(x.slug)} /> : <span className="selo selo--inativo">desligada</span>}
                     </td>
-                    <td>{x.whatsapp}</td>
-                    <td>{x.meta_pixel_id || <span className="miudo">—</span>}</td>
+                    <td style={{ minWidth: 260 }}>
+                      {x.kit_ativo ? <Copiar texto={linkKit(x.slug)} /> : <span className="selo selo--inativo">desligada</span>}
+                    </td>
                     <td>
                       <Link className="btn btn--p btn--claro" href={`/admin/unidades/${x.id}`}>
                         Editar e links de anúncio
@@ -102,6 +76,18 @@ export default async function Unidades({
             </table>
           </div>
         )}
+      </section>
+
+      <section className="cartao">
+        <h2>Nova unidade</h2>
+        <form action={criarUnidade} className="form-unidade">
+          <CamposUnidade />
+          <div>
+            <button className="btn" type="submit">
+              Criar unidade e páginas
+            </button>
+          </div>
+        </form>
       </section>
     </>
   );

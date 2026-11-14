@@ -150,8 +150,12 @@ export async function registrarWhatsapp(id: number) {
 function dadosUnidade(f: FormData) {
   const slug = t(f, "slug", 60).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "");
-  let whatsapp = t(f, "whatsapp", 30).replace(/\D/g, "");
-  if (whatsapp.length === 10 || whatsapp.length === 11) whatsapp = "55" + whatsapp;
+  const fone = (campo: string) => {
+    const n = t(f, campo, 30).replace(/\D/g, "");
+    return n.length === 10 || n.length === 11 ? "55" + n : n;
+  };
+  const whatsapp = fone("whatsapp");
+  const preco = Number(t(f, "kit_preco", 12).split(",")[0].replace(/\D/g, ""));
   return {
     slug,
     nome: t(f, "nome", 60),
@@ -159,6 +163,15 @@ function dadosUnidade(f: FormData) {
     whatsapp,
     meta_pixel_id: t(f, "meta_pixel_id", 30).replace(/\D/g, ""),
     ativo: f.get("ativo") === "on",
+    // Página do Kit Reset
+    kit_ativo: f.get("kit_ativo") === "on",
+    kit_whatsapp: fone("kit_whatsapp"),
+    kit_mensagem: t(f, "kit_mensagem", 300),
+    kit_preco: Number.isFinite(preco) && preco > 0 ? preco : 50,
+    kit_area_entrega: t(f, "kit_area_entrega", 120),
+    kit_retirada: t(f, "kit_retirada", 120),
+    kit_prazo_entrega: t(f, "kit_prazo_entrega", 120),
+    instagram: t(f, "instagram", 60).replace(/^@/, "").replace(/^https?:\/\/(www\.)?instagram\.com\//, "").replace(/\/.*$/, ""),
   };
 }
 
@@ -166,6 +179,7 @@ function validarUnidade(d: ReturnType<typeof dadosUnidade>) {
   if (!d.slug) return "Preencha o endereço (ex.: canoas).";
   if (!d.nome) return "Preencha o nome da unidade.";
   if (!/^55\d{10,11}$/.test(d.whatsapp)) return "WhatsApp inválido. Use DDD + número, ex.: 51 99999-9999.";
+  if (d.kit_whatsapp && !/^55\d{10,11}$/.test(d.kit_whatsapp)) return "WhatsApp de pedidos do Kit inválido. Use DDD + número, ou deixe em branco.";
   return null;
 }
 
@@ -177,11 +191,14 @@ export async function criarUnidade(f: FormData) {
   const [existe] = await sql`select 1 from unidades where slug = ${d.slug}`;
   if (existe) irCom("/admin/unidades", "erro", `Já existe uma unidade com o endereço "${d.slug}".`);
   const [nova] = await sql<{ id: number }[]>`
-    insert into unidades (slug, nome, cidade, whatsapp, meta_pixel_id, ativo)
-    values (${d.slug}, ${d.nome}, ${d.cidade}, ${d.whatsapp}, ${d.meta_pixel_id}, true)
+    insert into unidades (slug, nome, cidade, whatsapp, meta_pixel_id, ativo, kit_ativo, kit_whatsapp, kit_mensagem,
+      kit_preco, kit_area_entrega, kit_retirada, kit_prazo_entrega, instagram)
+    values (${d.slug}, ${d.nome}, ${d.cidade}, ${d.whatsapp}, ${d.meta_pixel_id}, ${d.ativo}, ${d.kit_ativo}, ${d.kit_whatsapp},
+      ${d.kit_mensagem}, ${d.kit_preco}, ${d.kit_area_entrega}, ${d.kit_retirada}, ${d.kit_prazo_entrega}, ${d.instagram})
     returning id`;
   revalidatePath("/admin", "layout");
-  irCom(`/admin/unidades/${nova.id}`, "ok", "Unidade criada. O link já está no ar.");
+  const paginas = [d.ativo && "revenda", d.kit_ativo && "Kit Reset"].filter(Boolean).join(" e ");
+  irCom(`/admin/unidades/${nova.id}`, "ok", paginas ? `Unidade criada. Páginas de ${paginas} no ar.` : "Unidade criada, com as páginas desligadas.");
 }
 
 export async function salvarUnidade(f: FormData) {
@@ -194,7 +211,9 @@ export async function salvarUnidade(f: FormData) {
   if (outra) irCom(`/admin/unidades/${id}`, "erro", `O endereço "${d.slug}" já é de outra unidade.`);
   await sql`
     update unidades set slug = ${d.slug}, nome = ${d.nome}, cidade = ${d.cidade}, whatsapp = ${d.whatsapp},
-      meta_pixel_id = ${d.meta_pixel_id}, ativo = ${d.ativo}
+      meta_pixel_id = ${d.meta_pixel_id}, ativo = ${d.ativo}, kit_ativo = ${d.kit_ativo}, kit_whatsapp = ${d.kit_whatsapp},
+      kit_mensagem = ${d.kit_mensagem}, kit_preco = ${d.kit_preco}, kit_area_entrega = ${d.kit_area_entrega},
+      kit_retirada = ${d.kit_retirada}, kit_prazo_entrega = ${d.kit_prazo_entrega}, instagram = ${d.instagram}
     where id = ${id}`;
   revalidatePath("/admin", "layout");
   irCom(`/admin/unidades/${id}`, "ok", "Alterações salvas.");

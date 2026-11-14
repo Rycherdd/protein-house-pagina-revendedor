@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kit Reset em {{cidade}} · Protein House</title>
+  <meta name="description" content="Kit Reset da Protein House: 5 bebidas funcionais com chá verde, chá preto, hibisco e malva para desinchar e se sentir mais leve em 5 dias. Peça pelo WhatsApp em {{cidade}}.">
+  <meta name="theme-color" content="#173D2A">
+  <link rel="icon" href="/kit/assets/img/site/logo.jpg">
+
+  <!-- Compartilhamento (WhatsApp / Instagram / Facebook) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kit Reset · 5 dias para se sentir mais leve">
+  <meta property="og:description" content="5 bebidas funcionais, uma por dia. Natural, sem adição de açúcares e com acompanhamento personalizado da Protein House. Peça pelo WhatsApp.">
+  <meta property="og:locale" content="pt_BR">
+  <!-- <meta property="og:image" content="https://SEU-DOMINIO/og-reset.jpg"> -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/kit/styles.css">
+{{pixel}}
+</head>
+<body class="no-js">
+
+  <!-- =========================================================
+       SPRITES SVG (ícones)
+       ========================================================= -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.1-1.3A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3a8.2 8.2 0 1 1 6.9 3.8zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.4 1.4-3.6 2.2-5 .3 1.6 1.2 2.6 2.3 3C11 8.6 11.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gut" viewBox="0 0 24 24"><path d="M8 3v4a3 3 0 0 0 3 3h3a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></symbol>
+  </svg>
+
+  <!-- =========================================================
+       TOPO
+       ========================================================= -->
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar__in">
+      <a class="brand" href="#inicio" aria-label="Protein House, início">
+        <img class="brand__mark" src="/kit/assets/img/site/logo.jpg" width="44" height="44" alt="">
+        <span class="brand__name">Kit Reset<small>Protein House</small></span>
+      </a>
+      <nav aria-label="Seções">
+        <a href="#o-que-e">O que é</a>
+        <a href="#como-recebe">Como recebe</a>
+        <a href="#pra-que-serve">Pra que serve</a>
+        <a href="#feedback">Feedback</a>
+        <a href="#como-chega">Como chega</a>
+      </nav>
+      <a class="btn btn--primary" data-wa="topo" href="#">
+        <svg class="wa-ico"><use href="#wa"/></svg> Pedir agora
+      </a>
+    </div>
+  </header>
+
+  <main id="inicio">
+
+    <!-- =========================================================
+         HERO
+         ========================================================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div>
+          <span class="eyebrow reveal">Protocolo de 5 dias</span>
+          <h1 id="hero-title" class="reveal" data-delay="1">
+            5 dias para desinchar e se sentir
+            <span class="hl">mais leve.
+              <svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14C50 4 140 2 198 10" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
+            </span>
+          </h1>
+          <p class="hero__lead reveal" data-delay="2">
+            O <strong>Kit Reset</strong> traz 5 bebidas funcionais com chá verde, chá preto, hibisco e malva.
+            Uma por dia, do jeito que combinar com a sua rotina: gelada, quente, em temperatura ambiente ou até no chimarrão.
+          </p>
+
+          <div class="price-row reveal" data-delay="3">
+            <div class="hero__ctas">
+              <a class="btn btn--primary" data-wa="hero" href="#">
+                <svg class="wa-ico"><use href="#wa"/></svg> Quero meu Kit Reset
+              </a>
+              <a class="btn btn--ghost" href="#o-que-e">Entender o Reset</a>
+            </div>
+          </div>
+          <p class="micro reveal" data-delay="3">
+            <svg><use href="#check"/></svg> Pedido rápido pelo WhatsApp, em {{cidade}}
+          </p>
+
+          <div class="tags reveal" data-delay="3" aria-label="Características">
+            <span class="tag">Natural</span>
+            <span class="tag">Sem adição de açúcares</span>
+            <span class="tag">Acompanhamento personalizado</span>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal">
+          <img class="hero__photo" src="/kit/assets/img/site/hero-kit.jpg" width="860" height="765"
+               alt="Kit Reset: cinco garrafas da bebida funcional ao lado da sacola verde da Protein House">
+          <div class="sticker" aria-hidden="true"><div><span>kit com</span><b>5</b><span>bebidas</span></div></div>
+          <span class="hero__script" aria-hidden="true">um novo ciclo começa agora</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VÍDEO (CONFIG.videoSrc em script.js)
+         ========================================================= -->
+    <section class="video-sec" id="video" aria-labelledby="t-video">
+      <div class="wrap">
+        <div class="video-box reveal">
+          <div class="video-frame" id="videoFrame">
+            <div class="video-ph" id="videoPlaceholder">
+              <div>
+                <div class="play"><svg><use href="#play"/></svg></div>
+                <p>vídeo chegando<br>em breve</p>
+              </div>
+            </div>
+          </div>
+          <div class="video-copy">
+            <h2 id="t-video">Veja o Reset de perto</h2>
+            <p>Como é o kit, como fica cada bebida e como encaixar o protocolo no seu dia. Em menos de um minuto você entende tudo.</p>
+            <a class="btn btn--primary" data-wa="video" href="#">
+              <svg class="wa-ico"><use href="#wa"/></svg> Quero começar o meu
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         01 · O QUE É
+         ========================================================= -->
+    <section class="sec sec--paper" id="o-que-e" aria-labelledby="t-oque">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__num reveal"><i>01</i> O que é</span>
+          <h2 id="t-oque" class="reveal" data-delay="1">Um detox diário pra dar um novo ciclo ao seu corpo</h2>
+          <p class="sec__lead reveal" data-delay="2">
+            A correria, a comida fora de hora e o estresse vão se acumulando. O corpo responde com inchaço, cansaço e aquela sensação de peso no fim do dia.
+            O Reset é um protocolo de 5 dias pra dar uma pausa nisso, com bebidas funcionais preparadas pela Protein House.
+          </p>
+        </div>
+
+        <div class="what">
+          <div class="ingredients">
+            <article class="ing reveal">
+              <div class="ing__dot" style="background:#7FA65A"></div>
+              <h3>Chá verde</h3>
+              <p>Conhecido por ajudar na ativação do metabolismo.</p>
+            </article>
+            <article class="ing reveal" data-delay="1">
+              <div class="ing__dot" style="background:#6B3E1F"></div>
+              <h3>Chá preto</h3>
+              <p>Dá aquele gás de energia e disposição pro dia.</p>
+            </article>
+            <article class="ing reveal" data-delay="2">
+              <div class="ing__dot" style="background:#B0243F"></div>
+              <h3>Hibisco</h3>
+              <p>Aliado de quem quer reduzir a retenção de líquidos.</p>
+            </article>
+            <article class="ing reveal" data-delay="3">
+              <div class="ing__dot" style="background:#8E6BB0"></div>
+              <h3>Malva</h3>
+              <p>Usada há gerações pelo efeito calmante no sistema digestivo.</p>
+            </article>
+          </div>
+
+          <div>
+            <ul class="facts">
+              <li class="reveal"><svg><use href="#check"/></svg><span><strong>5 bebidas funcionais</strong>, uma para cada dia do protocolo.</span></li>
+              <li class="reveal" data-delay="1"><svg><use href="#check"/></svg><span><strong>Sem adição de açúcares</strong> e com fórmula natural.</span></li>
+              <li class="reveal" data-delay="2"><svg><use href="#check"/></svg><span><strong>Acompanhamento personalizado</strong>: a gente fica do seu lado durante os 5 dias, olhando pra sua rotina.</span></li>
+            </ul>
+            <p class="what__quote reveal">
+              Feito pela <b>Protein House</b>, a casa do "ser fit nunca foi tão gostoso": cardápio proteico, zero glúten e zero lactose, aqui em {{cidade}}.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         02 · COMO VOCÊ VAI RECEBER
+         ========================================================= -->
+    <section class="sec sec--forest" id="como-recebe" aria-labelledby="t-recebe">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__num reveal"><i>02</i> Como você vai receber</span>
+          <h2 id="t-recebe" class="reveal" data-delay="1">5 garrafinhas, uma pra cada dia</h2>
+          <p class="sec__lead reveal" data-delay="2">
+            O kit chega completo, de uma vez só. Cada garrafinha é o Reset de um dia, então é só seguir a sequência e encaixar na rotina.
+          </p>
+        </div>
+
+        <div class="days" id="days" aria-label="Protocolo de 5 dias">
+          <div class="day"><img class="bottle" src="/kit/assets/img/site/dia-1.webp" width="192" height="554" loading="lazy" alt=""><div class="day__pin"></div><span class="day__label">Dia 1</span></div>
+          <div class="day"><img class="bottle" src="/kit/assets/img/site/dia-2.webp" width="192" height="554" loading="lazy" alt=""><div class="day__pin"></div><span class="day__label">Dia 2</span></div>
+          <div class="day"><img class="bottle" src="/kit/assets/img/site/dia-3.webp" width="192" height="554" loading="lazy" alt=""><div class="day__pin"></div><span class="day__label">Dia 3</span></div>
+          <div class="day"><img class="bottle" src="/kit/assets/img/site/dia-4.webp" width="192" height="554" loading="lazy" alt=""><div class="day__pin"></div><span class="day__label">Dia 4</span></div>
+          <div class="day"><img class="bottle" src="/kit/assets/img/site/dia-5.webp" width="192" height="554" loading="lazy" alt=""><div class="day__pin"></div><span class="day__label">Dia 5</span></div>
+        </div>
+
+        <div class="ways">
+          <div class="reveal">
+            <h3>E o melhor: você escolhe como tomar</h3>
+            <p>O Reset se adapta ao seu dia. Toca nas opções e vê qual combina mais com você.</p>
+            <div class="tabs" role="tablist" aria-label="Formas de tomar">
+              <button class="tab" role="tab" id="tab-gelado" aria-controls="p-gelado" aria-selected="true" tabindex="0">🧊 Gelado</button>
+              <button class="tab" role="tab" id="tab-quente" aria-controls="p-quente" aria-selected="false" tabindex="-1">☕ Quente</button>
+              <button class="tab" role="tab" id="tab-ambiente" aria-controls="p-ambiente" aria-selected="false" tabindex="-1">🍃 Ambiente</button>
+              <button class="tab" role="tab" id="tab-chimarrao" aria-controls="p-chimarrao" aria-selected="false" tabindex="-1">🧉 Chimarrão</button>
+            </div>
+          </div>
+
+          <div class="reveal" data-delay="1">
+            <div class="panel" role="tabpanel" id="p-gelado" aria-labelledby="tab-gelado">
+              <div class="panel-card">
+                <div class="panel-card__ico" aria-hidden="true">🧊</div>
+                <div><h4>Bem gelado</h4><p>Com água bem fresquinha. O jeito mais refrescante, perfeito pra tomar ao longo do dia quando faz calor.</p></div>
+              </div>
+            </div>
+            <div class="panel" role="tabpanel" id="p-quente" aria-labelledby="tab-quente" hidden>
+              <div class="panel-card">
+                <div class="panel-card__ico" aria-hidden="true">☕</div>
+                <div><h4>Quentinho, como chá</h4><p>Aquece e toma na caneca. Ótimo pros dias frios de {{cidade}} e pra desacelerar no fim da tarde.</p></div>
+              </div>
+            </div>
+            <div class="panel" role="tabpanel" id="p-ambiente" aria-labelledby="tab-ambiente" hidden>
+              <div class="panel-card">
+                <div class="panel-card__ico" aria-hidden="true">🍃</div>
+                <div><h4>Direto da garrafinha</h4><p>Em temperatura ambiente, sem preparo nenhum. Vai na bolsa, no carro, no trabalho e na academia.</p></div>
+              </div>
+            </div>
+            <div class="panel" role="tabpanel" id="p-chimarrao" aria-labelledby="tab-chimarrao" hidden>
+              <div class="panel-card">
+                <div class="panel-card__ico" aria-hidden="true">🧉</div>
+                <div><h4>No chimarrão, sim!</h4><p>Dá certo e fica bom. Coloca na água do chimarrão e mantém o teu ritual de sempre, agora com o Reset junto.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         03 · PRA QUE SERVE
+         ========================================================= -->
+    <section class="sec" id="pra-que-serve" aria-labelledby="t-serve">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__num reveal"><i>03</i> Pra que serve</span>
+          <h2 id="t-serve" class="reveal" data-delay="1">Pra você terminar os 5 dias mais leve e com mais energia</h2>
+          <p class="sec__lead reveal" data-delay="2">Pequenas escolhas, grandes transformações. Olha o que o Reset faz por você nesse ciclo:</p>
+        </div>
+
+        <div class="results reveal">
+          <div class="result">
+            <b><small>até</small> 10 cm</b>
+            <span>a menos de circunferência abdominal</span>
+          </div>
+          <div class="result">
+            <b><small>até</small> 2 kg</b>
+            <span>a menos na balança</span>
+          </div>
+        </div>
+
+        <div class="benefits">
+          <article class="benefit reveal">
+            <div class="benefit__ico"><svg><use href="#i-drop"/></svg></div>
+            <h3>Desincha</h3>
+            <p>Ajuda a reduzir a retenção de líquidos e aquela sensação de barriga estufada.</p>
+          </article>
+          <article class="benefit reveal" data-delay="1">
+            <div class="benefit__ico"><svg><use href="#i-flame"/></svg></div>
+            <h3>Ativa o metabolismo</h3>
+            <p>Dá um empurrão no metabolismo de forma natural, sem fórmula milagrosa.</p>
+          </article>
+          <article class="benefit reveal" data-delay="2">
+            <div class="benefit__ico"><svg><use href="#i-gut"/></svg></div>
+            <h3>Cuida da digestão</h3>
+            <p>Leva malva, usada há gerações pelo efeito calmante no sistema digestivo.</p>
+          </article>
+          <article class="benefit reveal">
+            <div class="benefit__ico"><svg><use href="#i-bolt"/></svg></div>
+            <h3>Mais energia e foco</h3>
+            <p>Mais disposição pro dia render e mais concentração no que importa.</p>
+          </article>
+          <article class="benefit reveal" data-delay="1">
+            <div class="benefit__ico"><svg><use href="#i-wave"/></svg></div>
+            <h3>Mais hidratação</h3>
+            <p>Contribui para o equilíbrio do corpo e para uma pele mais bonita.</p>
+          </article>
+          <article class="benefit reveal" data-delay="2">
+            <div class="benefit__ico"><svg><use href="#i-heart"/></svg></div>
+            <h3>Bem-estar</h3>
+            <p>Você se sente mais leve, mais disposto e com vontade de seguir se cuidando.</p>
+          </article>
+        </div>
+
+        <div class="forwho reveal">
+          <p class="forwho__title">É pra você se…</p>
+          <ul>
+            <li>termina o dia com o corpo inchado e pesado;</li>
+            <li>quer recomeçar depois de um fim de semana, uma viagem ou uns dias de exagero;</li>
+            <li>precisa de um empurrão pra voltar pra rotina saudável;</li>
+            <li>quer algo prático, gostoso e que caiba no dia a dia.</li>
+          </ul>
+        </div>
+        <p class="note">O Reset é um alimento funcional e rende mais junto de uma rotina equilibrada. Resultados variam de pessoa para pessoa.</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FEEDBACK (carrossel)
+         ========================================================= -->
+    <section class="sec sec--forest" id="feedback" aria-labelledby="t-feedback">
+      <div class="wrap fb-head">
+        <div class="sec__head">
+          <span class="sec__num reveal">Feedback de clientes</span>
+          <h2 id="t-feedback" class="reveal" data-delay="1">Quem fez o Reset conta como foi</h2>
+          <p class="sec__lead reveal" data-delay="2">Conversas reais com quem terminou os 5 dias. Arrasta pro lado pra ver todas e toca numa imagem pra ampliar.</p>
+        </div>
+        <div class="fb-nav reveal" data-delay="2">
+          <button class="fb-btn" type="button" id="fbPrev" aria-label="Feedback anterior" aria-controls="fbTrack">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="fb-btn" type="button" id="fbNext" aria-label="Próximo feedback" aria-controls="fbTrack">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <ul class="fb-track reveal" id="fbTrack" tabindex="0" aria-label="Feedbacks de clientes">
+          <li class="fb-slide">
+            <a href="/kit/assets/img/depoimentos/feedback-01.jpeg" target="_blank" rel="noopener">
+              <img src="/kit/assets/img/depoimentos/feedback-01.jpeg" width="1232" height="1277" loading="lazy"
+                   alt="Feedback de cliente: o reset de 5 dias foi ótimo e fácil de fazer, o chá além de muito funcional é uma delícia, me senti mais leve e desinchada a cada dia.">
+            </a>
+          </li>
+          <li class="fb-slide">
+            <a href="/kit/assets/img/depoimentos/feedback-02.jpeg" target="_blank" rel="noopener">
+              <img src="/kit/assets/img/depoimentos/feedback-02.jpeg" width="1254" height="1254" loading="lazy"
+                   alt="Feedback de cliente: subi na balança hoje e tive uma surpresa, 2 kg a menos. Fui correr hoje, as pernas estão mais leves.">
+            </a>
+          </li>
+          <li class="fb-slide">
+            <a href="/kit/assets/img/depoimentos/feedback-03.jpeg" target="_blank" rel="noopener">
+              <img src="/kit/assets/img/depoimentos/feedback-03.jpeg" width="853" height="1280" loading="lazy"
+                   alt="Feedback de cliente: até sábado à noite tinha perdido 2 kg, me sentindo bem.">
+            </a>
+          </li>
+          <li class="fb-slide">
+            <a href="/kit/assets/img/depoimentos/feedback-04.jpeg" target="_blank" rel="noopener">
+              <img src="/kit/assets/img/depoimentos/feedback-04.jpeg" width="1233" height="1276" loading="lazy"
+                   alt="Feedback de cliente: estou me sentindo muito bem, parece que mais leve. Comecei com 79,60 kg e estava com 77 kg, com dieta e treinos, mas o chá ajudou muito nesse processo.">
+            </a>
+          </li>
+          <li class="fb-slide">
+            <a href="/kit/assets/img/depoimentos/feedback-05.jpeg" target="_blank" rel="noopener">
+              <img src="/kit/assets/img/depoimentos/feedback-05.jpeg" width="1247" height="1261" loading="lazy"
+                   alt="Feedback de cliente: senti que melhorei bastante e o inchaço diminuiu também, perdi um pouco mais de 1 kg.">
+            </a>
+          </li>
+          <li class="fb-slide">
+            <a href="/kit/assets/img/depoimentos/feedback-06.jpeg" target="_blank" rel="noopener">
+              <img src="/kit/assets/img/depoimentos/feedback-06.jpeg" width="853" height="1280" loading="lazy"
+                   alt="Resultados reais: fotos da balança mostrando 61 kg no início do protocolo, 59 kg após uma semana e 58 kg após mais 5 dias de Reset. O chá me deu um empurrão.">
+            </a>
+          </li>
+          <li class="fb-slide">
+            <a href="/kit/assets/img/depoimentos/feedback-07.jpeg" target="_blank" rel="noopener">
+              <img src="/kit/assets/img/depoimentos/feedback-07.jpeg" width="1254" height="1254" loading="lazy"
+                   alt="Feedback de cliente: bem bom, gostei bastante, perdi 600 gramas e dá um pique de energia.">
+            </a>
+          </li>
+      </ul>
+
+      <div class="wrap fb-foot">
+        <blockquote class="feedback__quote reveal">
+          <p>Me senti mais leve e desinchada a cada dia.</p>
+          <p>Subi na balança hoje e tive uma surpresa: 2 kg a menos.</p>
+        </blockquote>
+        <a class="btn btn--lime reveal" data-delay="1" data-wa="feedback" href="#">
+          <svg class="wa-ico"><use href="#wa"/></svg> Quero o meu Kit Reset
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         04 · COMO CHEGA ATÉ VOCÊ
+         ========================================================= -->
+    <section class="sec sec--paper" id="como-chega" aria-labelledby="t-chega">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__num reveal"><i>04</i> Como chega até você</span>
+          <h2 id="t-chega" class="reveal" data-delay="1">Do WhatsApp até a sua porta</h2>
+          <p class="sec__lead reveal" data-delay="2">Sem cadastro e sem complicação. O pedido inteiro é feito numa conversa.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step step--wa reveal">
+            <h3>Chama no WhatsApp</h3>
+            <p>Toca no botão e a mensagem já vai pronta pra gente.</p>
+            <a class="btn btn--lime" data-wa="passo-1" href="#"><svg class="wa-ico"><use href="#wa"/></svg> Abrir conversa</a>
+          </li>
+          <li class="step reveal" data-delay="1">
+            <h3>Combina os detalhes</h3>
+            <p>Forma de pagamento, endereço e melhor horário, tudo acertado direto com a gente.</p>
+          </li>
+          <li class="step reveal" data-delay="2">
+            <h3>Recebe o kit</h3>
+            <p>As 5 garrafinhas chegam juntas, prontas pra começar.</p>
+          </li>
+          <li class="step reveal" data-delay="3">
+            <h3>Começa com a gente junto</h3>
+            <p>Uma bebida por dia, durante 5 dias, com acompanhamento personalizado pelo WhatsApp.</p>
+          </li>
+        </ol>
+
+        <div class="delivery reveal">
+          <span><svg><use href="#pin"/></svg><strong>Entrega:</strong>&nbsp;<span data-delivery-area>{{areaEntrega}}</span></span>
+          <span><svg><use href="#bag"/></svg><strong>Retirada:</strong>&nbsp;<span data-pickup>{{retirada}}</span></span>
+          <span><svg><use href="#clock"/></svg><strong>Prazo:</strong>&nbsp;<span data-delivery-time>{{prazoEntrega}}</span></span>
+        </div>
+
+        <div class="forwho reveal" id="acompanhamento">
+          <p class="forwho__title">Você não faz sozinho</p>
+          <ul>
+            <li>depois da compra, você tem acompanhamento personalizado da Protein House pelo WhatsApp durante os 5 dias;</li>
+            <li>a gente te ajuda a encaixar cada bebida na sua rotina e tira as dúvidas que aparecerem;</li>
+            <li>e dá as dicas pra você aproveitar o Reset ao máximo.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FAQ
+         ========================================================= -->
+    <section class="sec" id="duvidas" aria-labelledby="t-faq">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__num reveal">Dúvidas frequentes</span>
+          <h2 id="t-faq" class="reveal" data-delay="1">Antes de pedir</h2>
+        </div>
+        <div class="faq">
+          <details class="reveal">
+            <summary>Preciso fazer dieta junto?</summary>
+            <div class="ans">Não é obrigatório. O Reset entra na sua rotina do jeito que ela está. Se quiser aproveitar ainda mais, capriche na água e prefira comida de verdade nesses 5 dias.</div>
+          </details>
+          <details class="reveal">
+            <summary>Fico sozinho depois de comprar?</summary>
+            <div class="ans">Não. Depois da compra você tem acompanhamento personalizado pelo WhatsApp durante os 5 dias: a gente tira as suas dúvidas e dá dicas de acordo com a sua rotina, pra você aproveitar o Reset ao máximo.</div>
+          </details>
+          <details class="reveal">
+            <summary>Tem cafeína?</summary>
+            <div class="ans">Tem, porque leva chá verde e chá preto. Se você é sensível a cafeína, prefira tomar até o meio da tarde.</div>
+          </details>
+          <details class="reveal">
+            <summary>Qualquer pessoa pode tomar?</summary>
+            <div class="ans">Gestantes, lactantes, pessoas com pressão alta ou que usam medicação contínua devem conversar com o médico antes de começar. Na dúvida, chama a gente no WhatsApp que a gente explica a composição.</div>
+          </details>
+          <details class="reveal">
+            <summary>Em quanto tempo sinto diferença?</summary>
+            <div class="ans">O protocolo foi pensado pra 5 dias, e a ideia é você sentir o corpo mais leve ao longo desse ciclo. Cada corpo responde de um jeito, então os resultados variam.</div>
+          </details>
+          <details class="reveal">
+            <summary>Posso fazer o Reset de novo?</summary>
+            <div class="ans">Pode sim. Ele é ótimo pra recomeçar depois de um período mais corrido. É só chamar no WhatsApp e pedir o próximo kit.</div>
+          </details>
+          <details class="reveal">
+            <summary>Como faço o pagamento?</summary>
+            <div class="ans">Tudo é combinado pelo WhatsApp na hora do pedido, junto com a entrega.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CTA FINAL
+         ========================================================= -->
+    <section class="final" aria-labelledby="t-final">
+      <div class="wrap">
+        <img class="final__photo reveal" src="/kit/assets/img/site/garrafas.jpg" width="1254" height="580" loading="lazy"
+             alt="As cinco garrafas do Kit Reset lado a lado">
+        <p class="final__script reveal">um novo você, todos os dias</p>
+        <h2 id="t-final" class="reveal" data-delay="1">Seu novo ciclo começa agora</h2>
+        <p class="reveal" data-delay="2">5 bebidas funcionais, 5 dias e um corpo mais leve no final. O pedido leva menos de um minuto.</p>
+        <div class="price reveal" data-delay="2">
+          <div>
+            <span class="price__label">Kit Reset completo</span>
+            <span class="price__value"><small>R$</small> <span data-price>{{preco}}</span><small>,00</small></span>
+          </div>
+        </div>
+        <a class="btn btn--lime reveal" data-delay="3" data-wa="final" href="#">
+          <svg class="wa-ico"><use href="#wa"/></svg> Garantir o meu Kit Reset
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       RODAPÉ
+       ========================================================= -->
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div class="foot__brand">
+          <img class="foot__logo" src="/kit/assets/img/site/logo.jpg" width="64" height="64" loading="lazy" alt="Logo da Protein House">
+          <div>
+            <strong style="color:var(--cream);font-family:var(--f-display);font-size:1.1rem">Protein House {{nome}}</strong><br>
+            Ser fit nunca foi tão gostoso.
+          </div>
+        </div>
+        <div class="foot__links">
+          <a href="{{instagramUrl}}" target="_blank" rel="noopener" data-track="instagram">Instagram</a>
+          <a data-wa="rodape" href="#">WhatsApp</a>
+        </div>
+      </div>
+      <p class="foot__legal">
+        Resultados podem variar de pessoa para pessoa. O Reset é um alimento e não substitui orientação médica ou nutricional.
+        © <span id="year">2026</span> Protein House {{nome}}.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Barra fixa de compra -->
+  <div class="stickybar" id="stickybar" aria-hidden="true">
+    <a class="btn btn--lime" data-wa="barra-fixa" href="#" tabindex="-1">
+      <svg class="wa-ico"><use href="#wa"/></svg> Quero o meu
+    </a>
+  </div>
+
+  <script>window.UNIDADE = {{unidadeJson}};</script>
+  <script src="/kit/script.js"></script>
+</body>
+</html>
