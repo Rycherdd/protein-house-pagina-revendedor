@@ -40,6 +40,11 @@ var CONFIG = {
   entrega: ""       // ex.: "Você retira na Protein House ou recebe em casa pelos Correios."
 };
 
+/* Dados da unidade (WhatsApp, nome) vêm do painel e chegam em window.UNIDADE. */
+if (window.UNIDADE) {
+  if (window.UNIDADE.whatsapp) CONFIG.whatsapp = window.UNIDADE.whatsapp;
+}
+
 /* ==========================================================================
    Daqui para baixo é o funcionamento da página.
    ========================================================================== */
@@ -80,6 +85,30 @@ var CONFIG = {
       return "direto";
     }
   })();
+
+  // Parâmetros do anúncio (UTM, fbclid, gclid) guardados junto com o contato.
+  var paramsAnuncio = (function () {
+    var dados = {};
+    try {
+      var p = new URLSearchParams(window.location.search);
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid"].forEach(function (k) {
+        var v = p.get(k);
+        if (v) dados[k] = v.slice(0, 300);
+      });
+    } catch (e) {}
+    return dados;
+  })();
+
+  function registrar(caminho, dados) {
+    try {
+      var corpo = { unidade: (window.UNIDADE && window.UNIDADE.slug) || null, pagina: window.location.href.slice(0, 500), referrer: document.referrer.slice(0, 500) };
+      Object.keys(paramsAnuncio).forEach(function (k) { corpo[k] = paramsAnuncio[k]; });
+      Object.keys(dados || {}).forEach(function (k) { corpo[k] = dados[k]; });
+      var json = JSON.stringify(corpo);
+      if (navigator.sendBeacon && navigator.sendBeacon(caminho, new Blob([json], { type: "application/json" }))) return;
+      fetch(caminho, { method: "POST", headers: { "Content-Type": "application/json" }, body: json, keepalive: true });
+    } catch (e) { /* registro nunca pode quebrar a página */ }
+  }
 
   /* ---------- Rastreamento (só dispara se a ferramenta existir) ---------- */
 
@@ -203,6 +232,8 @@ var CONFIG = {
     a.rel = "noopener";
     a.addEventListener("click", function () {
       rastrear("clique_whatsapp", { botao: a.getAttribute("data-wa") });
+      if (typeof window.fbq === "function") { try { window.fbq("track", "Contact"); } catch (e) {} }
+      registrar("/api/cliques", { botao: a.getAttribute("data-wa") });
     });
   });
 
@@ -250,6 +281,9 @@ var CONFIG = {
       if (pacoteEscolhido) linhas.push("*Pacote que me interessou:* " + pacoteEscolhido);
       if (origem !== "direto") linhas.push("", "(cheguei por: " + origem + ")");
 
+      if (form.site && form.site.value) return; // isca anti-robô preenchida
+
+      registrar("/api/leads", { nome: nome, cidade: cidade, whatsapp: whats, momento: momento, pacote: pacoteEscolhido || "" });
       rastrear("envio_formulario", { momento: momento, pacote: pacoteEscolhido || "nenhum" });
       if (typeof window.fbq === "function") { try { window.fbq("track", "Lead"); } catch (e) {} }
 

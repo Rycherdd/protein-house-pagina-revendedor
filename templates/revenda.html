@@ -3,23 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Revenda o Reset 5 Dias | Protein House POA</title>
+  <title>Revenda o Reset 5 Dias | Protein House {{UNIDADE}}</title>
   <meta name="description" content="Seja revendedora do Reset 5 Dias e faça uma renda extra de casa, pelo celular. Modelo pronto, material, treinamento semanal e suporte 24h no WhatsApp. Ganhos potenciais, não garantidos.">
   <meta name="theme-color" content="#173D2A">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:site_name" content="Protein House POA">
-  <meta property="og:title" content="Revenda o Reset 5 Dias | Protein House POA">
+  <meta property="og:site_name" content="Protein House {{UNIDADE}}">
+  <meta property="og:title" content="Revenda o Reset 5 Dias | Protein House {{UNIDADE}}">
   <meta property="og:description" content="Renda extra de casa, pelo celular, com modelo pronto, treinamento semanal e suporte 24h. Veja como funciona e chama a gente.">
-  <meta property="og:url" content="https://protein-house-pagina-revendedor.vercel.app/">
-  <meta property="og:image" content="https://protein-house-pagina-revendedor.vercel.app/img/site/hero-kit.jpg">
+  <meta property="og:url" content="{{URL}}">
+  <meta property="og:image" content="{{SITE_URL}}/img/site/hero-kit.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Caveat:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="/styles.css">
+{{PIXEL}}
 </head>
 <body>
 
@@ -41,9 +42,9 @@
        ================================================================ -->
   <header class="topo" id="topo">
     <div class="container topo__linha">
-      <a class="marca" href="#inicio" aria-label="Protein House POA, início da página">
-        <img class="marca__logo" src="img/site/logo.jpg" alt="" width="44" height="44">
-        <span class="marca__nome">Protein House <small>POA</small></span>
+      <a class="marca" href="#inicio" aria-label="Protein House {{UNIDADE}}, início da página">
+        <img class="marca__logo" src="/img/site/logo.jpg" alt="" width="44" height="44">
+        <span class="marca__nome">Protein House <small>{{UNIDADE}}</small></span>
       </a>
 
       <nav class="topo__nav" aria-label="Seções da página">
@@ -71,8 +72,8 @@
     <section class="hero" id="inicio">
       <div class="container hero__grade">
         <div class="hero__texto">
-          <p class="rotulo">Seja revendedora do Reset · Protein House</p>
-          <h1>Revenda o <span class="rabisco">Reset</span> e faça uma <span class="rabisco">renda extra</span> pelo celular.</h1>
+          <p class="rotulo">Seja revendedora do Reset · Protein House {{UNIDADE}}</p>
+          <h1>Revenda o <span class="rabisco">Reset</span>{{EM_CIDADE}} e faça uma <span class="rabisco">renda extra</span> pelo celular.</h1>
           <p class="hero__apoio">
             Uma renda extra que pode ir de <strong data-renda>R$ 500 a R$ 2.500</strong> por mês, trabalhando de casa, pelo WhatsApp e pelo Instagram.
             O modelo já vem pronto: você começa a divulgar e a vender, com a nossa equipe do lado.
@@ -97,7 +98,7 @@
         </div>
 
         <div class="hero__foto">
-          <img class="foto foto--hero" src="img/site/hero-kit.jpg" alt="Cinco garrafas do Reset, bebida funcional cor de âmbar, ao lado da sacola verde da marca" width="860" height="765" fetchpriority="high">
+          <img class="foto foto--hero" src="/img/site/hero-kit.jpg" alt="Cinco garrafas do Reset, bebida funcional cor de âmbar, ao lado da sacola verde da marca" width="860" height="765" fetchpriority="high">
           <div class="selo" aria-hidden="true">
             <span class="selo__p">kit a</span>
             <span class="selo__g" data-preco>R$ 50</span>
@@ -146,7 +147,7 @@
     <section class="secao" id="produto">
       <div class="container duas">
         <div class="revelar">
-          <img class="foto" src="img/site/garrafas.jpg" alt="As cinco garrafas do Reset lado a lado, uma para cada dia do protocolo" width="1254" height="580" loading="lazy">
+          <img class="foto" src="/img/site/garrafas.jpg" alt="As cinco garrafas do Reset lado a lado, uma para cada dia do protocolo" width="1254" height="580" loading="lazy">
         </div>
 
         <div>
@@ -352,7 +353,7 @@
           <p class="cab__linha"><span class="cab__num">08</span><span class="rotulo">Próximo passo</span></p>
           <h2>Bora conversar?</h2>
           <p class="cab__apoio">
-            Quer saber mais ou já quer começar? Conta um pouco de você e a gente continua no WhatsApp. O formulário não guarda nada: ele só monta a mensagem e abre a conversa.
+            Quer saber mais ou já quer começar? Conta um pouco de você e a gente continua no WhatsApp. Seus dados ficam só com a nossa equipe, pra gente retornar o contato.
           </p>
           <p class="manuscrito manuscrito--lima">Sem compromisso. É só um oi.</p>
           <p class="final__direto">
@@ -383,12 +384,16 @@
             <label class="opcao"><input type="radio" name="momento" value="Trabalho com o público fit e já tenho clientes"><span>Trabalho com o público fit e já tenho clientes</span></label>
             <label class="opcao"><input type="radio" name="momento" value="Quero começar do zero"><span>Quero começar do zero</span></label>
           </fieldset>
+          <div class="campo campo--isca" aria-hidden="true">
+            <label for="f-site">Deixe em branco</label>
+            <input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off">
+          </div>
           <p class="form__erro" id="form-erro" role="alert" hidden></p>
           <button class="btn btn--lima btn--cheio" type="submit">
             <svg width="22" height="22" aria-hidden="true"><use href="#ico-wa"/></svg>
             Continuar no WhatsApp
           </button>
-          <p class="form__nota">Ao confirmar, o WhatsApp abre com a mensagem pronta. Você ainda pode editar antes de enviar.</p>
+          <p class="form__nota">Ao confirmar, o WhatsApp abre com a mensagem pronta. Você ainda pode editar antes de enviar. Seus dados são usados só pra equipe da Protein House falar com você sobre a revenda.</p>
         </form>
       </div>
     </section>
@@ -401,9 +406,9 @@
   <footer class="rodape">
     <div class="container rodape__grade">
       <div>
-        <a class="marca marca--clara" href="#inicio" aria-label="Protein House POA, voltar ao início">
-          <img class="marca__logo marca__logo--g" src="img/site/logo.jpg" alt="" width="56" height="56" loading="lazy">
-          <span class="marca__nome">Protein House <small>POA</small></span>
+        <a class="marca marca--clara" href="#inicio" aria-label="Protein House {{UNIDADE}}, voltar ao início">
+          <img class="marca__logo marca__logo--g" src="/img/site/logo.jpg" alt="" width="56" height="56" loading="lazy">
+          <span class="marca__nome">Protein House <small>{{UNIDADE}}</small></span>
         </a>
         <p class="manuscrito manuscrito--lima rodape__slogan">Ser fit nunca foi tão gostoso</p>
       </div>
@@ -432,6 +437,7 @@
     </a>
   </div>
 
-  <script src="script.js"></script>
+  {{DADOS_UNIDADE}}
+  <script src="/script.js"></script>
 </body>
 </html>
