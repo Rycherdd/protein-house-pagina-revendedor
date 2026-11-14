@@ -410,3 +410,9 @@ input[type="checkbox"] { min-height: 0; width: 18px; height: 18px; accent-color:
   .login__marca h1 { font-size: 32px; }
   .login__marca p { font-size: 15px; }
 }
+
+/* ---------- Barra de carregando (no topo, ao clicar) ---------- */
+.progresso { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--lima); z-index: 50; opacity: 0; pointer-events: none; }
+.progresso--ativo { opacity: 1; animation: progresso 2.4s cubic-bezier(.1, .7, .2, 1) forwards; }
+@keyframes progresso { from { width: 0; } to { width: 88%; } }
+@media (prefers-reduced-motion: reduce) { .progresso--ativo { animation: none; width: 60%; } }

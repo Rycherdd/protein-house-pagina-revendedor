@@ -314,8 +314,14 @@ if (window.UNIDADE) {
       if (typeof window.fbq === "function") { try { window.fbq("track", "Lead"); } catch (e) {} }
 
       var url = linkWhats(linhas.join("\n"));
-      var janela = window.open(url, "_blank", "noopener");
-      if (!janela) window.location.href = url;
+      // Com "noopener" o navegador sempre devolve null, e o WhatsApp abria duas vezes.
+      // Abre sem ele e corta o vínculo com esta página logo em seguida.
+      var janela = window.open(url, "_blank");
+      if (janela) {
+        try { janela.opener = null; } catch (e) {}
+      } else {
+        window.location.href = url; // pop-up bloqueado: abre na mesma aba
+      }
     });
   }
 

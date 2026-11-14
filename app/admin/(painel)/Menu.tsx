@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { sair, trocarUnidade } from "../acoes";
 import { Icone } from "../Icone";
 
@@ -26,6 +26,32 @@ export default function Menu(p: Props) {
   const [mais, setMais] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const formRefMovel = useRef<HTMLFormElement>(null);
+  const [indo, setIndo] = useState(false);
+
+  // Barra de "carregando" no topo: liga no clique de um link do painel e desliga quando a tela troca.
+  useEffect(() => setIndo(false), [caminho, params]);
+  // Ação que volta para a mesma tela (ex.: trocar a unidade) não muda o endereço: desliga sozinha.
+  useEffect(() => {
+    if (!indo) return;
+    const t = setTimeout(() => setIndo(false), 4000);
+    return () => clearTimeout(t);
+  }, [indo]);
+  useEffect(() => {
+    const aoClicar = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!a || a.target === "_blank" || !a.href.startsWith(location.origin + "/admin")) return;
+      if (a.href === location.href) return;
+      setIndo(true);
+    };
+    const aoEnviar = () => setIndo(true);
+    document.addEventListener("click", aoClicar);
+    document.addEventListener("submit", aoEnviar);
+    return () => {
+      document.removeEventListener("click", aoClicar);
+      document.removeEventListener("submit", aoEnviar);
+    };
+  }, []);
 
   const emRetornos = caminho === "/admin/leads" && params.get("retorno") === "hoje";
   const atual = (alvo: string) => {
@@ -80,6 +106,7 @@ export default function Menu(p: Props) {
 
   return (
     <>
+      <div className={`progresso${indo ? " progresso--ativo" : ""}`} aria-hidden="true" />
       {/* Computador e tablet */}
       <nav className="menu" aria-label="Menu do painel">
         <div className="menu__marca">
